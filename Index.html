@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#777777">
+  <title>4D Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="pageHeader">Buy (MYR)</header>
+
+<nav class="navigation">
+  <button data-page="buy">Buy</button>
+  <button data-page="receipt">Receipt | Void</button>
+  <button data-page="strike">Strike</button>
+  <button data-page="reports">Reports</button>
+  <button data-page="password">Password</button>
+  <button data-page="account">Account</button>
+</nav>
+
+<main>
+
+<!-- BUY SCREEN -->
+<section id="buyScreen">
+
+  <div class="top">
+    <h2>SUM <span id="total">0.00</span></h2>
+    <button id="optionBtn">Option</button>
+  </div>
+
+  <select id="account">
+    <option>EGK8808</option>
+  </select>
+
+  <input id="remark" placeholder="Remark">
+
+  <section id="numberRows"></section>
+
+  <div class="keypad">
+    <button data-key="B">B</button>
+    <button data-key="S">S</button>
+    <button data-key="4A">4A</button>
+    <button data-key="A">A</button>
+    <button data-key="C">C</button>
+
+    <button data-key="1">1</button>
+    <button data-key="2">2</button>
+    <button data-key="3">3</button>
+    <button data-key="D">D</button>
+    <button data-key="back">⌫</button>
+
+    <button data-key="4">4</button>
+    <button data-key="5">5</button>
+    <button data-key="6">6</button>
+    <button data-key="enter">↵</button>
+    <button data-key="del">DEL</button>
+
+    <button data-key="7">7</button>
+    <button data-key="8">8</button>
+    <button data-key="9">9</button>
+    <button data-key="next">↵</button>
+    <button data-key="keyboard">⌨</button>
+
+    <button data-key="*">*</button>
+    <button data-key="0">0</button>
+    <button data-key="#">#</button>
+    <button data-key="+">+</button>
+    <button id="saveBtn">SAVE</button>
+  </div>
+
+  <h3>PERSONAL RECORDS</h3>
+  <div id="history"></div>
+
+</section>
+
+<!-- RECEIPT / VOID SCREEN -->
+<section id="receiptScreen" hidden>
+
+  <div class="panel">
+
+    <select id="receiptAccount">
+      <option>EGK8808</option>
+    </select>
+
+    <input type="date" id="receiptDate">
+
+    <label>
+      <input type="radio" name="dateType"
+        value="bet" checked> Bet Date
+    </label>
+
+    <label>
+      <input type="radio" name="dateType"
+        value="draw"> Draw Date
+    </label>
+
+    <input id="receiptNumber" placeholder="Receipt Number">
+
+    <input id="searchNumber" placeholder="Search Number">
+
+  </div>
+
+  <button id="receiptSubmit" class="submit">
+    Submit
+  </button>
+
+  <div id="receiptList"></div>
+  <div id="receiptPreview"></div>
+
+</section>
+
+<!-- STRIKE SCREEN -->
+<section id="strikeScreen" hidden>
+
+  <div class="panel">
+
+    <select id="strikeAccount">
+      <option>EGK8808</option>
+    </select>
+
+    <input type="date" id="strikeDate">
+
+    <select id="currency">
+      <option value="MYR">MYR</option>
+    </select>
+
+  </div>
+
+  <button id="strikeSubmit" class="submit">
+    Submit
+  </button>
+
+  <div id="strikeResults"></div>
+
+</section>
+
+<!-- REPORTS -->
+<section id="reportsScreen" hidden>
+
+  <h2>Reports</h2>
+
+  <input type="date" id="reportDate">
+
+  <button id="reportSubmit" class="submit">
+    Generate Report
+  </button>
+
+  <div id="reportOutput"></div>
+
+  <button id="backupBtn">Export Backup</button>
+
+</section>
+
+<!-- PASSWORD -->
+<section id="passwordScreen" hidden>
+
+  <h2>Password Manager</h2>
+
+  <input type="password" id="oldPassword"
+    placeholder="Current Password">
+
+  <input type="password" id="newPassword"
+    placeholder="New Password">
+
+  <button id="passwordSave" class="submit">
+    Change Password
+  </button>
+
+</section>
+
+<!-- ACCOUNT -->
+<section id="accountScreen" hidden>
+
+  <h2>Account Manager</h2>
+
+  <label>Account Name</label>
+  <input id="accountName" value="EGK8808">
+
+  <button id="accountSave" class="submit">
+    Save Account
+  </button>
+
+</section>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
